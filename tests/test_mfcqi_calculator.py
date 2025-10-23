@@ -720,7 +720,6 @@ def test_lcom_metric_detects_lack_of_cohesion():
         assert 0.0 <= details["lcom"] <= 1.0
 
 
-
 def test_single_file_detailed_metrics_have_doc_coverage():
     """Analyzing a single .py file should return real metrics (not zeros fallback)."""
     from mfcqi.calculator import MFCQICalculator
@@ -765,12 +764,12 @@ def test_single_file_detailed_metrics_with_tool_outputs():
     """get_detailed_metrics_with_tool_outputs() should accept a single file."""
     from mfcqi.calculator import MFCQICalculator
 
-    code = textwrap.dedent('''
+    code = textwrap.dedent("""
         def g(a, b):
             if a:
                 return b
             return a
-    ''')
+    """)
 
     with tempfile.TemporaryDirectory() as tmpdir:
         py = Path(tmpdir) / "g.py"

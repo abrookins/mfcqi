@@ -46,9 +46,13 @@ def get_python_files(codebase: Path, exclude_tests: bool = False) -> list[Path]:
 
     # Single-file support
     if codebase.is_file():
-        if codebase.suffix == ".py" and should_analyze_file(codebase):
-            if not (exclude_tests and ("test" in codebase.stem.lower() or "tests" in str(codebase.parent))):
-                return [codebase]
+        is_test = "test" in codebase.stem.lower() or "tests" in str(codebase.parent)
+        if (
+            codebase.suffix == ".py"
+            and should_analyze_file(codebase)
+            and not (exclude_tests and is_test)
+        ):
+            return [codebase]
         return []
 
     # Directory traversal

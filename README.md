@@ -64,6 +64,10 @@ mfcqi analyze . --format json --output report.json
 mfcqi analyze . --min-score 0.75
 
 # Generate a badge for your project
+
+# Analyze a single file
+mfcqi analyze path/to/file.py
+
 mfcqi badge .  # Shows shields.io URL
 
 # Generate badge JSON for GitHub endpoint

@@ -82,7 +82,6 @@ def test_get_python_files_single_file_excludes_tests():
         files = get_python_files(test_py, exclude_tests=True)
         assert files == []
 
-
         # Create tests directory
         tests_dir = Path(tmpdir) / "tests"
         tests_dir.mkdir()
